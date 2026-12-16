@@ -700,3 +700,6 @@ p + p { margin-top: 1rem; }
   .footer__dev { flex-basis: 100%; padding: 0.6rem 0 0; border-left: 0; border-top: 1px solid rgb(158 79 95 / 0.12); text-align: center; }
 }
 @media (max-width: 900px) { .footer { padding-bottom: calc(1.5rem + 72px); } }
+/* Instagram no rodapé: ícone vinho, sem fundo */
+.footer__social { width: auto; height: auto; border-radius: 6px; background: none; color: var(--cor-primaria) !important; }
+.footer__social:hover, .footer__social:focus-visible { box-shadow: none; color: #7d3b49 !important; }

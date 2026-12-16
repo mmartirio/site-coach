@@ -116,7 +116,7 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
             <a href="/cookies">Política de cookies</a>
             {info.instagram && (
               <a className="footer__social" href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <IconeInstagram size={18} />
+                <IconeInstagram size={22} />
               </a>
             )}
             {rodapeExtra}
