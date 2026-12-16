@@ -1,8 +1,9 @@
 import type { Bloco, Item, Secao, Site } from "@/lib/schema";
 import { Icone } from "@/lib/icones";
-import { atributosLink, formatarTelefone, hrefDoBotao, linkExterno, linkTelefone, whatsappLink } from "@/lib/utils";
+import { atributosLink, hrefDoBotao, linkExterno, whatsappLink } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import { Conversa } from "./Conversa";
+import { IconeInstagram } from "./IconeInstagram";
 import { Imagem } from "./Imagem";
 
 const Galeria = dynamic(() => import("./Galeria").then((m) => m.Galeria));
@@ -254,6 +255,12 @@ function SecaoEtapas({ secao, site }: Props<"etapas">) {
   );
 }
 
+/** "https://instagram.com/perfil" vira "@perfil". */
+function perfilInstagram(url: string): string {
+  const perfil = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || "";
+  return perfil ? `@${perfil.replace(/^@/, "")}` : "Instagram";
+}
+
 function SecaoContato({ secao, site }: Props<"contato">) {
   const destaque = secao.fundo === "destaque";
   return (
@@ -271,9 +278,15 @@ function SecaoContato({ secao, site }: Props<"contato">) {
             {secao.botaoTexto || "Falar no WhatsApp"}
           </a>
         )}
-        {site.info.whatsapp && (
-          <a className={`btn ${destaque ? "btn--ghost-light" : "btn--ghost"}`} href={linkTelefone(site.info.whatsapp)}>
-            {formatarTelefone(site.info.whatsapp)}
+        {site.info.instagram && (
+          <a
+            className={`btn btn--icone ${destaque ? "btn--ghost-light" : "btn--ghost"}`}
+            href={site.info.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconeInstagram size={20} />
+            {perfilInstagram(site.info.instagram)}
           </a>
         )}
         {site.info.email && (

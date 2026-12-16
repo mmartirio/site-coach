@@ -703,3 +703,6 @@ p + p { margin-top: 1rem; }
 /* Instagram no rodapé: ícone vinho, sem fundo */
 .footer__social { width: auto; height: auto; border-radius: 6px; background: none; color: var(--cor-primaria) !important; }
 .footer__social:hover, .footer__social:focus-visible { box-shadow: none; color: #7d3b49 !important; }
+/* Botão com ícone (Instagram em "Vamos conversar?") */
+.btn--icone { display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn--icone svg { flex: none; }
