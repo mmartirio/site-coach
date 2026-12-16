@@ -734,7 +734,7 @@ p + p { margin-top: 1rem; }
 /* Serviços: só um card virado por vez — ao virar outro (hover), o anterior desvira mesmo se ainda estiver em foco */
 .cards:has(.card--vira:hover) .card--vira:not(:hover) .card__miolo { transform: none; }
 .cards:has(.card--vira:hover) .card--vira:not(:hover) .card__verso { box-shadow: none; }
-/* Ao sair do card, ele espera 2s antes de desvirar; ao entrar, vira na hora */
-.card--vira .card__miolo { transition-delay: 2s; }
+/* Ao sair do card, ele espera 1s antes de desvirar; ao entrar, vira na hora */
+.card--vira .card__miolo { transition-delay: 1s; }
 .card--vira:hover .card__miolo, .card--vira:focus .card__miolo, .card--vira:focus-within .card__miolo { transition-delay: 0s; }
-.cards:has(.card--vira:hover) .card--vira:not(:hover) .card__miolo { transition-delay: 2s; }
+.cards:has(.card--vira:hover) .card--vira:not(:hover) .card__miolo { transition-delay: 1s; }
