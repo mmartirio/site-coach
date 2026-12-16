@@ -6,8 +6,15 @@ import { siteSchema, type Site } from "@/lib/schema";
 const clonar = (): Site => structuredClone(conteudoPadrao);
 
 describe("CTA", () => {
-  it("o site traz uma faixa de CTA com botão para o WhatsApp e botão secundário", () => {
+  it("a faixa de CTA vem oculta por padrão", () => {
     render(<SiteView site={conteudoPadrao} />);
+    expect(document.getElementById("cta-empresas")).toBeNull();
+  });
+
+  it("a faixa de CTA, quando ativada, traz botão para o WhatsApp e botão secundário", () => {
+    const site = clonar();
+    site.secoes.find((s) => s.id === "cta-empresas")!.visivel = true;
+    render(<SiteView site={site} />);
     const cta = document.getElementById("cta-empresas")!;
     expect(within(cta).getByRole("heading", { level: 2 })).toHaveTextContent("Sua equipe merece o melhor");
     const principal = within(cta).getByRole("link", { name: "Solicitar proposta" });
