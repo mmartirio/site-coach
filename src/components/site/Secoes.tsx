@@ -1,7 +1,8 @@
 import type { Bloco, Item, Secao, Site } from "@/lib/schema";
 import { Icone } from "@/lib/icones";
-import { atributosLink, hrefDoBotao, linkExterno, whatsappLink } from "@/lib/utils";
+import { atributosLink, formatarTelefone, hrefDoBotao, linkExterno, linkTelefone, whatsappLink } from "@/lib/utils";
 import dynamic from "next/dynamic";
+import { Conversa } from "./Conversa";
 import { Imagem } from "./Imagem";
 
 const Galeria = dynamic(() => import("./Galeria").then((m) => m.Galeria));
@@ -48,10 +49,29 @@ export function Blocos({ blocos, whatsapp }: { blocos: Bloco[]; whatsapp: string
   );
 }
 
+/** Título da seção: selo com o quebra-cabeça da marca e a última palavra na letra cursiva da logo. */
+export function Titulo({ texto }: { texto: string }) {
+  const palavras = texto.trim().split(/\s+/);
+  const ultima = palavras.pop() ?? "";
+  return (
+    <div className="titulo">
+      <span className="titulo__selo" aria-hidden="true">
+        <span className="titulo__simbolo" />
+      </span>
+      <h2>
+        <span className="titulo__texto">
+          {palavras.length > 0 && <>{palavras.join(" ")} </>}
+          <em className="titulo__script">{ultima}</em>
+        </span>
+      </h2>
+    </div>
+  );
+}
+
 function Cabecalho({ secao, site, introducao }: { secao: Secao; site: Site; introducao?: string }) {
   return (
     <>
-      {secao.titulo && <h2>{secao.titulo}</h2>}
+      {secao.titulo && <Titulo texto={secao.titulo} />}
       <Blocos blocos={secao.blocos.filter((b) => b.posicao === "antes")} whatsapp={site.info.whatsapp} />
       {introducao && <Paragrafos texto={introducao} className="secao__intro" />}
     </>
@@ -64,7 +84,20 @@ function SecaoTexto({ secao, site }: Props<"texto">) {
       {secao.imagem && <Imagem className="texto-imagem__foto" src={secao.imagem} sizes="(max-width: 760px) 180px, 280px" largura={600} altura={600} />}
       <div>
         <Cabecalho secao={secao} site={site} />
-        <Paragrafos texto={secao.texto} />
+        {secao.estilo === "conversa" ? (
+          <Conversa
+            nome={site.info.nome}
+            avatar={site.topo.imagem || undefined}
+            className="conversa--sobre"
+            mensagens={secao.texto.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean).map((texto) => ({ texto, de: "ela" as const }))}
+          />
+        ) : secao.imagem ? (
+          <Paragrafos texto={secao.texto} />
+        ) : (
+          <div className="texto-colunas">
+            <Paragrafos texto={secao.texto} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -75,25 +108,51 @@ function SecaoCards({ secao, site }: Props<"cards">) {
     <div className="container">
       <Cabecalho secao={secao} site={site} introducao={secao.introducao} />
       <div className="cards">
-        {secao.itens.map((c) => (
-          <article key={c.id} className="card">
-            {c.imagem && <Imagem className="card__imagem" src={c.imagem} sizes="(max-width: 760px) 100vw, 380px" largura={800} altura={450} />}
-            {c.icone && (
-              <span className="card__icone">
-                <Icone nome={c.icone} />
-              </span>
-            )}
-            <h3>{c.titulo}</h3>
-            <Paragrafos texto={c.texto} />
-            {c.lista.some((l) => l.trim()) && (
-              <ul>
-                {c.lista.filter((l) => l.trim()).map((l, i) => (
-                  <li key={i}>{l}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))}
+        {secao.itens.map((c, i) => {
+          const lista = c.lista.filter((l) => l.trim());
+          const icone = c.icone && (
+            <span className="card__icone">
+              <Icone nome={c.icone} />
+            </span>
+          );
+          const detalhes = (
+            <>
+              <Paragrafos texto={c.texto} />
+              {lista.length > 0 && (
+                <ul>
+                  {lista.map((l, j) => (
+                    <li key={j}>{l}</li>
+                  ))}
+                </ul>
+              )}
+            </>
+          );
+          // Com imagem, o card vira: a frente mostra a foto e o título; o verso, o ícone e todo o texto.
+          if (c.imagem) {
+            return (
+              <article key={c.id} className="card card--vira" style={{ "--i": i } as React.CSSProperties} tabIndex={0}>
+                <div className="card__miolo">
+                  <div className="card__frente">
+                    <Imagem className="card__imagem" src={c.imagem} sizes="(max-width: 760px) 100vw, 380px" largura={800} altura={500} />
+                    <h3>{c.titulo}</h3>
+                  </div>
+                  <div className="card__verso">
+                    {icone}
+                    <h3 aria-hidden="true">{c.titulo}</h3>
+                    {detalhes}
+                  </div>
+                </div>
+              </article>
+            );
+          }
+          return (
+            <article key={c.id} className="card" style={{ "--i": i } as React.CSSProperties} tabIndex={lista.length ? 0 : undefined}>
+              {icone}
+              <h3>{c.titulo}</h3>
+              {detalhes}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -212,6 +271,11 @@ function SecaoContato({ secao, site }: Props<"contato">) {
             {secao.botaoTexto || "Falar no WhatsApp"}
           </a>
         )}
+        {site.info.whatsapp && (
+          <a className={`btn ${destaque ? "btn--ghost-light" : "btn--ghost"}`} href={linkTelefone(site.info.whatsapp)}>
+            {formatarTelefone(site.info.whatsapp)}
+          </a>
+        )}
         {site.info.email && (
           <a className={`btn ${destaque ? "btn--ghost-light" : "btn--ghost"}`} href={`mailto:${site.info.email}`}>
             {site.info.email}
@@ -259,6 +323,11 @@ export function SecaoView({ secao, site }: { secao: Secao; site: Site }) {
   }
   return (
     <section id={secao.id} className={`section ${CLASSE_FUNDO[secao.fundo]}`}>
+      {secao.pergunta && (
+        <div className="container">
+          <Conversa mensagens={[{ texto: secao.pergunta, de: "visitante" }]} nome={site.info.nome} className="conversa--pergunta" />
+        </div>
+      )}
       {corpo}
       {depois.length > 0 && (
         <div className={`container blocos--depois ${secao.tipo === "contato" ? "contato" : ""}`}>

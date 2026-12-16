@@ -1,16 +1,17 @@
 :root {
-  --cor-primaria: #7a3e65;
-  --cor-primaria-escura: #5a2a4a;
-  --cor-destaque: #e8a87c;
-  --cor-texto: #2d2a32;
-  --cor-suave: #6b6570;
-  --cor-fundo: #fffaf6;
-  --cor-fundo-alt: #f6ece6;
-  --cor-titulos: #5a2a4a;
-  --cor-cartao: #fdf6f9;
+  --cor-primaria: #9e4f5f;
+  --cor-primaria-escura: #7d3b49;
+  --cor-destaque: #b66574;
+  --cor-texto: #332b2d;
+  --cor-suave: #665d5f;
+  --cor-fundo: #fdfcfc;
+  --cor-fundo-alt: #f1f0f0;
+  --cor-titulos: #8a4151;
+  --cor-cartao: #faf5f6;
   --cor-texto-botao: #ffffff;
-  --fonte-titulos: Georgia, "Times New Roman", serif;
-  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulos: Outfit, system-ui, sans-serif;
+  --fonte-texto: Outfit, system-ui, sans-serif;
+  --fonte-logo: Yellowtail, cursive;
   --raio: 14px;
 }
 
@@ -37,7 +38,7 @@ p + p { margin-top: 1rem; }
   border-bottom: 1px solid color-mix(in srgb, var(--cor-primaria) 12%, transparent);
 }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
-.logo { font-family: var(--fonte-titulos); font-weight: 700; font-size: 1.2rem; color: var(--cor-primaria); }
+.logo { font-family: var(--fonte-logo); font-weight: 400; font-size: 1.75rem; line-height: 1.2; color: var(--cor-primaria); }
 .header nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem 1.5rem; font-size: 0.95rem; }
 .header nav a:not(.btn):hover { color: var(--cor-primaria); }
 
@@ -256,26 +257,369 @@ p + p { margin-top: 1rem; }
   to { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .section h2,
-    .secao__intro,
-    .blocos > *,
-    .card,
-    .evento,
-    .galeria li,
-    .contato > p,
-    .contato .acoes,
-    .texto-imagem > div {
-      animation: surgir linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    .etapas li,
-    .texto-imagem__foto {
-      animation: surgir-lado linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
+
+
+/* ---------- Logo e foto recortada ---------- */
+.logo__img { height: 40px; width: auto; }
+.hero__imagem--recorte {
+  aspect-ratio: auto; object-fit: contain; border-radius: 0; box-shadow: none;
+  filter: drop-shadow(0 24px 30px rgb(125 59 73 / 0.18));
+  align-self: end; margin-bottom: calc(-1 * clamp(4rem, 12vw, 8rem));
 }
+.hero:has(.hero__imagem--recorte) { overflow: hidden; }
+
+/* ---------- Conversa (balões de chat) ---------- */
+.conversa { display: grid; gap: 0.6rem; margin-top: 1.5rem; max-width: 560px; }
+.msg { display: flex; align-items: flex-end; gap: 0.6rem; }
+.msg--visitante { justify-content: flex-end; }
+.msg__avatar {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; font-weight: 700; color: var(--cor-texto-botao); background: var(--cor-primaria);
+  border: 2px solid var(--cor-fundo); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.msg__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; background: var(--cor-cartao); }
+.msg__balao {
+  position: relative; margin: 0; padding: 0.7rem 1rem; max-width: 46ch; font-size: 1.05rem; line-height: 1.45;
+  background: var(--cor-cartao); color: var(--cor-texto);
+  border: 1px solid color-mix(in srgb, var(--cor-primaria) 14%, transparent);
+  border-radius: 18px 18px 18px 4px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+}
+.msg--visitante .msg__balao {
+  background: var(--cor-primaria); color: var(--cor-texto-botao); border-color: transparent; border-radius: 18px 18px 4px 18px;
+}
+.conversa--pergunta { margin: 0 0 1.75rem auto; }
+.msg--final .acoes { margin-top: 0.75rem; }
+.msg__digitando { gap: 4px; align-items: center; height: 1.45em; }
+.msg__digitando i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.45; animation: pulinho 1s infinite; }
+.msg__digitando i:nth-child(2) { animation-delay: 0.15s; }
+.msg__digitando i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pulinho { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-4px); opacity: 0.9; } }
+
+/* "espera": o script escondeu as mensagens até a conversa entrar na tela (o espaço fica reservado). */
+.conversa[data-animar="espera"] .msg, .msg--oculta { visibility: hidden; }
+.msg__digitando { display: none; }
+.msg--digitando .msg__digitando { display: inline-flex; }
+.msg--digitando .msg__texto { display: none; }
+.conversa[data-animar="ativo"] .msg:not(.msg--oculta) { animation: msg-entra 0.4s cubic-bezier(.2,.9,.3,1.3) both; }
+.msg--ela { transform-origin: left bottom; }
+.msg--visitante { transform-origin: right bottom; }
+@keyframes msg-entra { from { opacity: 0; transform: translateY(12px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cards: entrada em leque 3D, borda que gira e ícone que pula ---------- */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cards { perspective: 1200px; }
+.card { position: relative; isolation: isolate; transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s; }
+.card::before {
+  content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: calc(var(--raio) + 2px); opacity: 0;
+  background: conic-gradient(from var(--giro), var(--cor-primaria), var(--cor-destaque), #e9c9a0, var(--cor-primaria));
+  transition: opacity 0.4s;
+}
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--raio); background: var(--cor-cartao); }
+.card:hover, .card:focus-within { transform: translateY(-8px) rotateX(4deg); box-shadow: 0 24px 50px rgb(125 59 73 / 0.18); }
+.card:hover::before, .card:focus-within::before { opacity: 1; animation: girar 3s linear infinite; }
+.card:hover .card__icone { animation: icone-pula 0.7s ease; }
+@keyframes girar { to { --giro: 360deg; } }
+@keyframes icone-pula { 0% { transform: none; } 30% { transform: translateY(-8px) rotate(-12deg) scale(1.1); } 60% { transform: translateY(0) rotate(8deg); } 100% { transform: none; } }
+@keyframes card-leque {
+  from { opacity: 0; rotate: y calc(var(--lado, 1) * 35deg); translate: 0 60px; scale: 0.9; filter: blur(6px); }
+  to { opacity: 1; rotate: none; translate: none; scale: none; filter: none; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card li { transition: none; }
+  .card:hover, .card:focus-within { transform: none; }
+  .card:hover::before, .card:hover .card__icone { animation: none; }
+}
+
+/* Topo com conversa: mais compacto para o botão aparecer sem rolar. */
+.hero:has(.conversa--topo) { padding-top: clamp(2.5rem, 6vw, 4rem); }
+.hero:has(.conversa--topo) h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); margin: 0.5rem 0 0.5rem; }
+.conversa--topo { gap: 0.45rem; }
+.conversa--topo .msg__balao { font-size: 1rem; padding: 0.6rem 0.95rem; }
+.msg { align-items: flex-start; }
+.msg__avatar--vazio { visibility: hidden; height: 0; border: 0; box-shadow: none; }
+@media (max-width: 760px) {
+  .hero__imagem--recorte { max-width: 320px; margin: 0 auto calc(-1 * clamp(4rem, 12vw, 8rem)); }
+}
+
+/* Foto recortada com a mesma altura da coluna de texto (do rótulo até os botões). */
+.hero__grid:has(.hero__imagem--recorte) { align-items: stretch; grid-template-columns: 1.15fr 1fr; }
+.hero__imagem--recorte {
+  contain: size; width: 100%; height: 100%; margin: 0; align-self: stretch;
+  object-fit: contain; object-position: center center;
+}
+@media (max-width: 760px) {
+  .hero__imagem--recorte { contain: none; height: auto; max-width: 320px; margin: 0 auto; }
+}
+
+/* ================= Animações (ativadas pelo componente Animacoes) ================= */
+
+/* Barra de progresso da leitura */
+.progresso { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-destaque), #d9b48a);
+  transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+/* Cabeçalho encolhe e ganha sombra ao rolar */
+.header { transition: box-shadow 0.3s, background 0.3s; }
+.header__inner { transition: min-height 0.3s; }
+.logo__img { transition: height 0.3s; }
+.header--rolado { box-shadow: 0 6px 24px rgb(125 59 73 / 0.10); }
+.header--rolado .header__inner { min-height: 54px; }
+.header--rolado .logo__img { height: 34px; }
+
+/* Links do menu com sublinhado que cresce */
+.header nav a:not(.btn) { position: relative; }
+.header nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px;
+  background: var(--cor-primaria); transform: scaleX(0); transform-origin: right; transition: transform 0.3s; }
+.header nav a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Botões: brilho que atravessa no hover */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%); }
+.btn:hover::after { transition: transform 0.7s; transform: translateX(120%); }
+
+/* Títulos das seções: selo do quebra-cabeça + última palavra na letra da logo */
+.titulo { display: grid; justify-items: start; gap: 0.6rem; margin-bottom: 1.75rem; }
+.titulo h2 { margin: 0; font-weight: 600; letter-spacing: -0.01em; color: var(--cor-texto); }
+.titulo__script {
+  font-family: "Playfair Display", Georgia, serif; font-style: normal; font-weight: 600; font-size: 1.04em; line-height: 1.1;
+  letter-spacing: 0; color: var(--cor-primaria); padding-right: 0.06em;
+  background: linear-gradient(transparent 70%, color-mix(in srgb, var(--cor-destaque) 20%, transparent) 70% 94%, transparent 94%);
+}
+.titulo__selo {
+  display: inline-flex; align-items: center; gap: 0.5rem; color: var(--cor-primaria);
+}
+.titulo__selo::before, .titulo__selo::after { content: ""; width: 28px; height: 1px; background: color-mix(in srgb, var(--cor-primaria) 45%, transparent); }
+.titulo__selo::before { display: none; }
+.contato .titulo { justify-items: center; }
+.contato .titulo__selo::before { display: block; }
+.section--cta .titulo h2 { color: var(--cor-texto-botao); }
+.section--cta .titulo__script, .section--cta .titulo__selo { color: var(--cor-texto-botao); }
+.section--cta .titulo__script { background: linear-gradient(transparent 62%, rgb(255 255 255 / 0.18) 62% 92%, transparent 92%); }
+.section--cta .titulo__selo::before, .section--cta .titulo__selo::after { background: rgb(255 255 255 / 0.5); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Topo: fundo que respira, foto que entra e flutua, título que sobe */
+  .hero { background-size: 140% 140%; animation: respira 14s ease-in-out infinite alternate; }
+  .hero .eyebrow { animation: subir-entrada 0.7s 0.1s both; }
+  .hero h1 { animation: subir-entrada 0.8s 0.25s both; }
+  .conversa--topo .msg--final .btn:not(.btn--ghost) { animation: pulso 2.6s 1s ease-out infinite; }
+  .card__icone svg { transition: transform 0.4s; }
+  .evento__imagem img { transition: transform 0.6s; }
+  .evento:hover .evento__imagem img { transform: scale(1.06); }
+
+  /* Entradas na rolagem: o elemento só se esconde depois que o JS confirmou que vai animar */
+  .anima [data-efeito] { transition: opacity 0.8s cubic-bezier(.2,.8,.2,1), translate 0.8s cubic-bezier(.2,.8,.2,1),
+      scale 0.8s cubic-bezier(.2,.8,.2,1), rotate 0.8s cubic-bezier(.2,.8,.2,1), filter 0.8s, clip-path 0.9s cubic-bezier(.2,.8,.2,1);
+    transition-delay: calc(var(--ordem, 0) * 120ms); }
+  .anima [data-efeito]:not(.visivel) { opacity: 0; }
+  .anima [data-efeito="subir"]:not(.visivel) { translate: 0 36px; }
+  .anima [data-efeito="leque"]:not(.visivel) { translate: 0 70px; rotate: y calc((var(--ordem, 0) - 1) * 28deg); scale: 0.88; filter: blur(6px); }
+  .anima [data-efeito="virar"] { transform-origin: center bottom; }
+  .anima [data-efeito="virar"]:not(.visivel) { rotate: x -55deg; translate: 0 40px; }
+  .anima [data-efeito="lado"]:not(.visivel) { translate: -60px 0; }
+  .anima [data-efeito="zoom"]:not(.visivel) { scale: 0.6; rotate: calc((var(--ordem, 0) - 2) * 3deg); }
+  .anima [data-efeito="foto"]:not(.visivel) { scale: 0.7; rotate: -8deg; filter: blur(4px); }
+  .anima .eventos { perspective: 1200px; }
+  .anima .etapas li[data-efeito] { border-left-color: transparent; background: linear-gradient(var(--cor-destaque), var(--cor-destaque)) left top / 3px 0 no-repeat; transition-property: opacity, translate, background-size; transition-duration: 0.8s, 0.8s, 1s; }
+  .anima .etapas li.visivel { background-size: 3px 100%; }
+}
+
+@keyframes respira { from { background-position: 0% 0%; } to { background-position: 100% 60%; } }
+@keyframes foto-entra { from { opacity: 0; translate: 60px 20px; scale: 0.94; } to { opacity: 1; translate: none; scale: none; } }
+@keyframes subir-entrada { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: none; } }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-primaria) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 16px transparent; } }
+
+/* Conversa no "Sobre mim" e topo sem conversa */
+.conversa--vazia { margin-top: 0; }
+.conversa--sobre { max-width: 640px; margin-top: 0.5rem; }
+.hero:has(.conversa--vazia) { padding-top: clamp(3rem, 8vw, 5rem); }
+.hero:has(.conversa--vazia) h1 { font-size: clamp(2.4rem, 5.2vw, 3.8rem); }
+
+/* "Sobre mim" (texto sem imagem): ocupa toda a largura do container */
+.texto-imagem--sem-imagem { max-width: none; }
+.texto-colunas p { color: var(--cor-suave); break-inside: avoid; }
+.texto-colunas > p:first-child {
+  column-span: all; max-width: 62rem; margin-bottom: 1.75rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.55; color: var(--cor-texto);
+}
+@media (min-width: 900px) {
+  .texto-colunas { columns: 2; column-gap: 3.5rem; }
+}
+.texto-colunas p { margin: 0 0 1rem; }
+.texto-colunas p + p { margin-top: 0; }
+.texto-colunas > p:first-child { margin-bottom: 1.75rem; }
+
+/* Símbolo da logo (quebra-cabeças) acima dos títulos; usa a cor do texto, então fica branco nas seções vinho */
+.titulo__simbolo {
+  display: block; width: 38px; height: 21px; background: currentColor;
+  -webkit-mask: url(/imagens/logo-juliana-simbolo-vinho.svg) center / contain no-repeat;
+  mask: url(/imagens/logo-juliana-simbolo-vinho.svg) center / contain no-repeat;
+}
+
+/* "O que você conquista": os quatro cards numa linha só no computador */
+#conquistas .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+#conquistas .card { padding: 1.6rem; height: 100%; }
+@media (max-width: 1000px) { #conquistas .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #conquistas .cards { grid-template-columns: 1fr; } }
+
+/* Serviços: foto real no topo do card */
+#servicos .card__imagem {
+  aspect-ratio: 16 / 10; object-fit: cover; object-position: center;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1), filter 0.5s;
+}
+#servicos .card { overflow: hidden; }
+#servicos .card:hover .card__imagem { transform: scale(1.04); }
+
+/* Cards: só título e texto; os tópicos surgem da esquerda, um abaixo do outro, ao passar o mouse.
+   Em telas de toque (sem hover) os tópicos ficam sempre visíveis. */
+.card li:nth-child(2) { --n: 1; } .card li:nth-child(3) { --n: 2; } .card li:nth-child(4) { --n: 3; } .card li:nth-child(5) { --n: 4; } .card li:nth-child(6) { --n: 5; }
+@media (hover: hover) {
+  .card ul { max-height: 0; margin-top: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(.2,.8,.2,1), margin-top 0.4s; }
+  .card:hover ul, .card:focus-within ul, .card:focus ul { max-height: 24rem; margin-top: 1.25rem; }
+  .card li { opacity: 0; translate: -28px 0; transition: opacity 0.35s, translate 0.45s cubic-bezier(.2,.8,.2,1); }
+  .card:hover li, .card:focus-within li, .card:focus li { opacity: 1; translate: 0 0; transition-delay: calc(0.12s + var(--n, 0) * 110ms); }
+}
+.card:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .card ul, .card li { transition: none; }
+}
+@media (hover: hover) { .cards { align-items: start; } }
+#conquistas .cards { align-items: stretch; grid-auto-rows: 1fr; }
+
+/* Títulos das seções centralizados */
+.titulo { justify-items: center; text-align: center; }
+.secao__intro { margin-inline: auto; text-align: center; }
+.titulo__selo::before { display: block; }
+
+/* Cards de eventos centralizados */
+.eventos { grid-template-columns: repeat(auto-fit, minmax(300px, 340px)); justify-content: center; }
+
+/* ---------- Cards que viram (com imagem): frente = foto + título; verso = ícone + texto completo ---------- */
+.card--vira {
+  padding: 0; background: none; border: 0; box-shadow: none; overflow: visible !important;
+  perspective: 1400px; outline: none;
+}
+.card--vira::before, .card--vira::after { display: none; }
+.card--vira:hover, .card--vira:focus-within, .card--vira:focus { transform: none; box-shadow: none; }
+.card__miolo {
+  display: grid; height: 100%; transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(.3,.7,.2,1);
+}
+.card--vira:hover .card__miolo, .card--vira:focus .card__miolo, .card--vira:focus-within .card__miolo { transform: rotateY(180deg); }
+.card__frente, .card__verso {
+  grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--cor-cartao); border-radius: var(--raio); overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cor-primaria) 12%, transparent); box-shadow: 0 10px 30px rgb(0 0 0 / 0.06);
+}
+.card__frente { display: grid; grid-template-rows: 1fr auto; }
+.card__frente .card__imagem, #servicos .card__frente .card__imagem {
+  width: 100%; height: 100%; min-height: 220px; margin: 0; aspect-ratio: auto; border-radius: 0; transform: none;
+}
+.card__frente h3 { margin: 0; padding: 1.25rem 1.75rem 1.5rem; }
+.card__verso {
+  transform: rotateY(180deg); padding: 2rem 1.75rem; display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(160deg, var(--cor-cartao), color-mix(in srgb, var(--cor-destaque) 14%, var(--cor-cartao)));
+  box-shadow: 0 24px 50px rgb(125 59 73 / 0.18);
+}
+.card__verso h3 { margin-top: 0.9rem; }
+.card--vira .card__verso ul { max-height: none; margin-top: 1rem; }
+.card--vira:focus-visible .card__frente, .card--vira:focus-visible .card__verso { outline: 3px solid var(--cor-destaque); outline-offset: 3px; }
+@media (hover: hover) { #servicos .cards { align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .card__miolo { transition: none; } }
+
+/* Foto do topo com mesa (caneca e notebook): mais alta que o texto, apoiada na base do topo. */
+.hero__grid:has(.hero__imagem--recorte) { align-items: center; }
+.hero__imagem--recorte {
+  contain: none; width: auto; max-width: 100%; height: clamp(440px, 74vh, 640px);
+  justify-self: center; align-self: end; margin-bottom: calc(-1 * clamp(3rem, 8vw, 6rem));
+}
+@media (max-width: 760px) {
+  .hero__imagem--recorte { height: auto; max-width: 340px; width: 100%; margin: 0 auto calc(-1 * clamp(3rem, 8vw, 6rem)); }
+}
+@media (max-width: 760px) {
+  .hero__grid:has(.hero__imagem--recorte) { grid-template-columns: 1fr; }
+}
+
+/* Foto do topo maior */
+.hero__grid:has(.hero__imagem--recorte) { grid-template-columns: 1fr 1.1fr; gap: 2rem; }
+.hero__imagem--recorte { height: clamp(480px, 84vh, 720px); }
+@media (max-width: 760px) {
+  .hero__grid:has(.hero__imagem--recorte) { grid-template-columns: 1fr; }
+  .hero__imagem--recorte { height: auto; max-width: 100%; }
+}
+/* Topo: menos espaço acima */
+.hero:has(.hero__imagem--recorte) { padding-top: clamp(1.25rem, 2.5vw, 2rem); }
+
+/* Logo do menu: tamanho fixo (sem ampliar/encolher), brilho ao passar o mouse e destaque de clicável */
+.logo__img, .header--rolado .logo__img { height: 40px; transition: none; }
+.logo {
+  position: relative; display: inline-flex; align-items: center; padding: 0.3rem 0.6rem; margin-left: -0.6rem;
+  border-radius: 12px; transition: background-color 0.3s, box-shadow 0.3s;
+}
+.logo:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-destaque) 70%, transparent); }
+.logo::after {
+  content: ""; position: absolute; inset: 0.3rem 0.6rem; pointer-events: none;
+  -webkit-mask: var(--logo-url) left center / contain no-repeat; mask: var(--logo-url) left center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.9) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%; background-position: 160% 0; opacity: 0;
+}
+.logo:hover::after, .logo:focus-visible::after { opacity: 1; animation: logo-reluz 1.2s ease-in-out; }
+@keyframes logo-reluz { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@media (prefers-reduced-motion: reduce) { .logo:hover::after, .logo:focus-visible::after { animation: none; opacity: 0; } }
+
+/* ---------- Foto do topo: entrada com revelação de baixo para cima, sobre um arco rosé ---------- */
+.hero__foto { position: relative; display: grid; justify-self: center; align-self: end; isolation: isolate; }
+.hero__foto::before {
+  content: ""; position: absolute; z-index: -1; left: 8%; right: 4%; top: 12%; bottom: 0;
+  border-radius: 999px 999px 32px 32px;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-destaque) 55%, transparent), color-mix(in srgb, var(--cor-primaria) 22%, transparent));
+}
+.hero__foto::after {
+  content: ""; position: absolute; z-index: -1; width: 18%; aspect-ratio: 1; right: 0; top: 18%; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--cor-primaria) 35%, transparent);
+}
+@media (max-width: 760px) { .hero__foto { width: 100%; max-width: 340px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Sem JS: anima uma vez ao carregar. Com JS (html.anima): anima toda vez que a foto volta à tela. */
+  html:not(.anima) .hero__imagem--recorte, .anima .hero__foto.visivel .hero__imagem--recorte { animation: foto-revela 1.6s 0.2s cubic-bezier(.16,1,.3,1) both; }
+  html:not(.anima) .hero__foto::before, .anima .hero__foto.visivel::before { animation: arco-entra 1.4s cubic-bezier(.16,1,.3,1) both; }
+  html:not(.anima) .hero__foto::after, .anima .hero__foto.visivel::after { animation: anel-entra 1.4s 0.7s cubic-bezier(.16,1,.3,1) both; }
+  .hero__foto::before { transform-origin: 50% 100%; }
+  .anima .hero__foto:not(.visivel) .hero__imagem--recorte, .anima .hero__foto:not(.visivel)::before, .anima .hero__foto:not(.visivel)::after { opacity: 0; }
+}
+@keyframes foto-revela {
+  from { opacity: 0; translate: 0 28px; scale: 0.97; filter: blur(6px); }
+  to { opacity: 1; translate: none; scale: none; filter: none; }
+}
+@keyframes arco-entra { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes anel-entra { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.anima .hero__foto[data-efeito] { opacity: 1; transition: none; }
+
+/* Telefone no topo; botão de agendamento no menu sem quebrar linha */
+.header nav .btn { white-space: nowrap; }
+@media (max-width: 420px) { .header nav .btn { padding-inline: 0.9rem; font-size: 0.85rem; } }
+.hero__telefone { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; color: var(--cor-suave); font-size: 0.98rem; }
+.hero__telefone svg { color: var(--cor-primaria); flex: none; }
+.hero__telefone a { color: var(--cor-primaria); font-weight: 700; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--cor-primaria) 35%, transparent); }
+.hero__telefone a:hover { border-bottom-color: var(--cor-primaria); }
+.hero__telefone { flex-basis: 100%; width: 100%; grid-column: 1 / -1; }
+.hero__telefone a { white-space: nowrap; }
+
+/* Títulos das seções: todo o texto em vinho, com a tarja atrás do título inteiro */
+.titulo h2 { color: var(--cor-primaria); }
+.titulo__texto {
+  padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent 70%, color-mix(in srgb, var(--cor-destaque) 20%, transparent) 70% 94%, transparent 94%);
+}
+.titulo__script { background: none; color: inherit; }
+.section--cta .titulo h2 { color: var(--cor-texto-botao); }
+.section--cta .titulo__texto { background: linear-gradient(transparent 70%, rgb(255 255 255 / 0.18) 70% 94%, transparent 94%); }
+.section--cta .titulo__script { background: none; }
+.titulo h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+.titulo__script { font-size: 1em; }

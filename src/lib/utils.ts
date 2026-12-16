@@ -34,5 +34,19 @@ export function varsDoTema(t: Tema): CSSProperties {
     "--cor-texto-botao": t.corTextoBotao,
     "--fonte-titulos": FAMILIAS[t.fonteTitulos],
     "--fonte-texto": FAMILIAS[t.fonteTexto],
+    "--fonte-logo": FAMILIAS[t.fonteLogo],
   } as CSSProperties;
+}
+
+/** "5511980319745" -> "(11) 98031-9745" */
+export function formatarTelefone(numero: string): string {
+  let d = numero.replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return numero;
+}
+
+export function linkTelefone(numero: string): string {
+  return `tel:+${numero.replace(/\D/g, "")}`;
 }
