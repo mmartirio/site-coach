@@ -1,5 +1,6 @@
 import type { Site } from "@/lib/schema";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { IconeWhatsApp } from "./IconeWhatsApp";
 import { formatarTelefone, linkTelefone, whatsappLink } from "@/lib/utils";
 import { Animacoes } from "./Animacoes";
 import { Conversa } from "./Conversa";
@@ -100,7 +101,7 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
           rel="noopener noreferrer"
           aria-label="Agendar conversa gratuita pelo WhatsApp"
         >
-          <MessageCircle aria-hidden="true" size={26} />
+          <IconeWhatsApp size={28} />
           <span className="cta-flutuante__texto">Agende sua conversa</span>
         </a>
       )}
@@ -117,11 +118,6 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
               </a>
             )}
             <a href="/cookies">Política de cookies</a>
-            {JSON.stringify(site.secoes).includes("/imagens/servico-") && (
-              <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer">
-                Fotos: Freepik
-              </a>
-            )}
             {rodapeExtra}
           </span>
         </div>

@@ -675,3 +675,6 @@ p + p { margin-top: 1rem; }
 #temas .card { padding: 1.6rem; height: 100%; }
 @media (max-width: 1000px) { #temas .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { #temas .cards { grid-template-columns: 1fr; } }
+
+/* CTA flutuante: fundo vinho com o ícone do WhatsApp em branco */
+.cta-flutuante { background: linear-gradient(135deg, var(--cor-primaria), #7d3b49); padding: 0 15px; }
