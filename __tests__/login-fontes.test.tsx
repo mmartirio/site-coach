@@ -22,7 +22,7 @@ describe("campo de senha do login", () => {
 });
 
 describe("fontes servidas pelo próprio site", () => {
-  it("o tema padrão (Georgia + sistema) não baixa nenhuma fonte", () => {
+  it("Georgia + sistema não baixa nenhuma fonte", () => {
     expect(cssDasFontes(["georgia", "sistema"])).toBe("");
     expect(arquivoParaPreload("georgia")).toBeNull();
   });

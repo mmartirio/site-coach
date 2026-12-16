@@ -20,6 +20,8 @@ const FONTES = {
   lato: ["Lato", [400, 700]],
   "open-sans": ["Open Sans", [400, 600, 700]],
   nunito: ["Nunito", [400, 600, 700]],
+  outfit: ["Outfit", [400, 600, 700]],
+  yellowtail: ["Yellowtail", [400]],
 };
 
 await rm(PASTA, { recursive: true, force: true });

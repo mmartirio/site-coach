@@ -35,8 +35,8 @@ describe("temas de cores", () => {
     for (const t of TEMAS.filter((t) => !t.escuro)) expect(t.cores.corCartao).not.toBe("#ffffff");
   });
 
-  it("o tema original é o do conteúdo padrão", () => {
-    expect(temaAtivo(conteudoPadrao.tema)?.id).toBe("ameixa");
+  it("o conteúdo padrão usa o tema da marca", () => {
+    expect(temaAtivo(conteudoPadrao.tema)?.id).toBe("juliana");
   });
 
   it("aplicar um tema troca as cores e mantém as fontes", () => {

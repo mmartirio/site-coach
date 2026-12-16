@@ -41,7 +41,8 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { tema } = await lerSite();
-  const css = cssDasFontes([tema.fonteTitulos, tema.fonteTexto]);
+  // Playfair Display: destaque serifado na última palavra dos títulos das seções.
+  const css = cssDasFontes([tema.fonteTitulos, tema.fonteTexto, tema.fonteLogo, "playfair"]);
   const preloadTitulos = arquivoParaPreload(tema.fonteTitulos);
   return (
     <html lang="pt-BR" style={varsDoTema(tema)}>

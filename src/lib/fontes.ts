@@ -13,6 +13,8 @@ export const FONTES = {
   "lato": { nome: "Lato" },
   "open-sans": { nome: "Open Sans" },
   "nunito": { nome: "Nunito" },
+  "outfit": { nome: "Outfit" },
+  "yellowtail": { nome: "Yellowtail (manuscrita)" },
 } satisfies Record<string, { nome: string }>;
 
 export type ChaveFonte = keyof typeof FONTES;

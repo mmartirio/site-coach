@@ -34,6 +34,7 @@ export const temaSchema = z.preprocess(completarTema, z.object({
   corTextoBotao: cor,
   fonteTitulos: z.enum(CHAVES_FONTES),
   fonteTexto: z.enum(CHAVES_FONTES),
+  fonteLogo: z.enum(CHAVES_FONTES).default("georgia"),
 }));
 
 export const itemSchema = z.object({
@@ -75,11 +76,12 @@ const base = {
   visivel: z.boolean(),
   noMenu: z.boolean(),
   fundo: z.enum(["claro", "suave", "destaque"]),
+  pergunta: txt(150).default(""),
   blocos: z.array(blocoSchema).max(30).default([]),
 };
 
 export const secaoSchema = z.discriminatedUnion("tipo", [
-  z.object({ ...base, tipo: z.literal("texto"), texto: txt(5000), imagem, imagemLado: z.enum(["esquerda", "direita"]) }),
+  z.object({ ...base, tipo: z.literal("texto"), texto: txt(5000), imagem, imagemLado: z.enum(["esquerda", "direita"]), estilo: z.enum(["normal", "conversa"]).catch("normal").default("normal") }),
   z.object({ ...base, tipo: z.literal("cards"), introducao: txt(1000), itens: z.array(itemSchema).max(24) }),
   z.object({ ...base, tipo: z.literal("eventos"), introducao: txt(1000), botaoTexto: txt(40), itens: z.array(itemSchema).max(24) }),
   z.object({ ...base, tipo: z.literal("galeria"), introducao: txt(1000), itens: z.array(itemSchema).max(60) }),
@@ -115,6 +117,8 @@ export const siteSchema = z.object({
     email: txt(200),
     whatsapp: z.string().regex(/^\d{0,15}$/, "WhatsApp: use só dígitos (DDI + DDD + número)"),
     instagram: link,
+    especialidades: txt(150).default(""),
+    logo: imagem.default(""),
   }),
   topo: z.object({
     rotulo: txt(80),
@@ -123,6 +127,7 @@ export const siteSchema = z.object({
     botaoTexto: txt(60),
     mensagemWhatsapp: txt(300),
     imagem,
+    conversa: z.array(txt(300)).max(8).default([]),
     blocos: z.array(blocoSchema).max(30).default([]),
   }),
   secoes: z.array(secaoSchema).max(30),

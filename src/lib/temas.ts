@@ -1,12 +1,21 @@
 import type { Tema } from "./schema";
 
-export type Cores = Omit<Tema, "fonteTitulos" | "fonteTexto">;
+export type Cores = Omit<Tema, "fonteTitulos" | "fonteTexto" | "fonteLogo">;
 export type TemaPronto = { id: string; nome: string; escuro: boolean; cores: Cores };
 
 export const TEMAS: TemaPronto[] = [
   {
+    id: "juliana",
+    nome: "Juliana Cerqueira",
+    escuro: false,
+    cores: {
+      corPrimaria: "#9e4f5f", corPrimariaEscura: "#7d3b49", corDestaque: "#b66574", corTexto: "#332b2d", corTextoSuave: "#665d5f",
+      corFundo: "#fdfcfc", corFundoSuave: "#f1f0f0", corTitulos: "#8a4151", corCartao: "#faf5f6", corTextoBotao: "#ffffff",
+    },
+  },
+  {
     id: "ameixa",
-    nome: "Ameixa (original)",
+    nome: "Ameixa",
     escuro: false,
     cores: {
       corPrimaria: "#7a3e65", corPrimariaEscura: "#5a2a4a", corDestaque: "#e8a87c", corTexto: "#2d2a32", corTextoSuave: "#6b6570",
