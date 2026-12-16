@@ -738,3 +738,12 @@ p + p { margin-top: 1rem; }
 .card--vira .card__miolo { transition-delay: 1s; }
 .card--vira:hover .card__miolo, .card--vira:focus .card__miolo, .card--vira:focus-within .card__miolo { transition-delay: 0s; }
 .cards:has(.card--vira:hover) .card--vira:not(:hover) .card__miolo { transition-delay: 1s; }
+/* Tópicos: aparecem e somem um de cada vez, com 0,3s entre eles (nos cards que viram, começam quando o verso aparece) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover li, .card:focus-within li, .card:focus li { transition-delay: calc(0.12s + var(--n, 0) * 0.3s); }
+  .card--vira:hover li, .card--vira:focus-within li, .card--vira:focus li { transition-delay: calc(0.45s + var(--n, 0) * 0.3s); }
+  /* Ao sair, somem na mesma ordem, um a cada 0,3s; a lista só encolhe depois que todos sumiram */
+  .card li { transition-delay: calc(var(--n, 0) * 0.3s); }
+  .card ul { transition-delay: 1s; }
+  .card:hover ul, .card:focus-within ul, .card:focus ul { transition-delay: 0s; }
+}
