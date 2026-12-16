@@ -9,7 +9,7 @@ describe("CTA", () => {
   it("o site traz uma faixa de CTA com botão para o WhatsApp e botão secundário", () => {
     render(<SiteView site={conteudoPadrao} />);
     const cta = document.getElementById("cta-empresas")!;
-    expect(within(cta).getByRole("heading", { level: 2 })).toHaveTextContent("Leve esta transformação para a sua empresa");
+    expect(within(cta).getByRole("heading", { level: 2 })).toHaveTextContent("Sua equipe merece o melhor");
     const principal = within(cta).getByRole("link", { name: "Solicitar proposta" });
     expect(principal.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511980319745\?text=/);
     expect(principal).toHaveAttribute("target", "_blank");
