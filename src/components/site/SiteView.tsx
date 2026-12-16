@@ -1,5 +1,6 @@
 import type { Site } from "@/lib/schema";
 import { Phone } from "lucide-react";
+import { IconeInstagram } from "./IconeInstagram";
 import { IconeWhatsApp } from "./IconeWhatsApp";
 import { formatarTelefone, linkTelefone, whatsappLink } from "@/lib/utils";
 import { Animacoes } from "./Animacoes";
@@ -109,15 +110,15 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
       <footer className="footer">
         <div className="container footer__inner">
           <span>
-            {site.rodape || `© ${new Date().getFullYear()} ${info.nome}${info.titulo ? ` · ${info.titulo}` : ""}${info.especialidades ? ` · ${info.especialidades}` : ""}`}
+            {site.rodape || `© ${new Date().getFullYear()} ${info.nome}${info.titulo ? ` · ${info.titulo}` : ""}`}
           </span>
           <span className="footer__links">
+            <a href="/cookies">Política de cookies</a>
             {info.instagram && (
-              <a href={info.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram
+              <a className="footer__social" href={info.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <IconeInstagram size={18} />
               </a>
             )}
-            <a href="/cookies">Política de cookies</a>
             {rodapeExtra}
           </span>
           <a

@@ -682,3 +682,21 @@ p + p { margin-top: 1rem; }
 /* Crédito de desenvolvimento: linha própria, discreta, no fim do rodapé */
 .footer__dev { flex-basis: 100%; text-align: center; font-size: 0.8rem; padding-top: 0.75rem; border-top: 1px solid rgb(158 79 95 / 0.12); color: var(--cor-suave); text-decoration: none; }
 .footer__dev:hover, .footer__dev:focus-visible { color: var(--cor-primaria); text-decoration: underline; }
+
+/* Rodapé em uma linha: direitos · links + Instagram · crédito de desenvolvimento */
+.footer__inner { align-items: center; gap: 0.5rem 1.5rem; }
+.footer__inner > span:first-child { flex: 1 1 auto; }
+.footer__links { display: inline-flex; align-items: center; gap: 1rem; }
+.footer__social {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff !important;
+  background: linear-gradient(135deg, var(--cor-primaria), #7d3b49); transition: transform 0.3s, box-shadow 0.3s;
+}
+.footer__social:hover, .footer__social:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(125 59 73 / 0.35); }
+.footer__social:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+.footer__dev { flex-basis: auto; padding: 0 0 0 1.5rem; border-top: 0; border-left: 1px solid rgb(158 79 95 / 0.2); text-align: left; font-size: 0.85rem; }
+@media (max-width: 900px) {
+  .footer__inner { justify-content: center; text-align: center; }
+  .footer__inner > span:first-child { flex-basis: 100%; }
+  .footer__dev { flex-basis: 100%; padding: 0.6rem 0 0; border-left: 0; border-top: 1px solid rgb(158 79 95 / 0.12); text-align: center; }
+}
+@media (max-width: 900px) { .footer { padding-bottom: calc(1.5rem + 72px); } }
