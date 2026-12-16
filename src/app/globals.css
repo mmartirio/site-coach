@@ -730,3 +730,7 @@ p + p { margin-top: 1rem; }
   .footer__dev { font-size: inherit; padding-left: 1.1rem; white-space: nowrap; }
   .footer__links { white-space: nowrap; }
 }
+
+/* Serviços: só um card virado por vez — ao virar outro (hover), o anterior desvira mesmo se ainda estiver em foco */
+.cards:has(.card--vira:hover) .card--vira:not(:hover) .card__miolo { transform: none; }
+.cards:has(.card--vira:hover) .card--vira:not(:hover) .card__verso { box-shadow: none; }
