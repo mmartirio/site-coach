@@ -1,5 +1,5 @@
 import type { Site } from "@/lib/schema";
-import { Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { formatarTelefone, linkTelefone, whatsappLink } from "@/lib/utils";
 import { Animacoes } from "./Animacoes";
 import { Conversa } from "./Conversa";
@@ -91,6 +91,19 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
           <SecaoView key={s.id} secao={s} site={site} />
         ))}
       </main>
+
+      {info.whatsapp && (
+        <a
+          className="cta-flutuante"
+          href={whatsappLink(info.whatsapp, topo.mensagemWhatsapp)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agendar conversa gratuita pelo WhatsApp"
+        >
+          <MessageCircle aria-hidden="true" size={26} />
+          <span className="cta-flutuante__texto">Agende sua conversa</span>
+        </a>
+      )}
 
       <footer className="footer">
         <div className="container footer__inner">
