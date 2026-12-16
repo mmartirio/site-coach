@@ -720,3 +720,13 @@ p + p { margin-top: 1rem; }
   from { opacity: 0; translate: 0 32px; scale: 0.96; filter: blur(6px); }
   to { opacity: 1; translate: none; scale: none; filter: none; }
 }
+/* Telefone no rodapé */
+.footer__telefone { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.footer__telefone svg { color: var(--cor-primaria); }
+@media (min-width: 901px) {
+  .footer { font-size: 0.82rem; }
+  .footer__inner { flex-wrap: nowrap; gap: 1.1rem; }
+  .footer__inner > span:first-child { flex: 0 1 auto; margin-right: auto; }
+  .footer__dev { font-size: inherit; padding-left: 1.1rem; white-space: nowrap; }
+  .footer__links { white-space: nowrap; }
+}

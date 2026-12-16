@@ -112,6 +112,12 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
             {site.rodape || `© ${new Date().getFullYear()} ${info.nome}${info.titulo ? ` · ${info.titulo}` : ""}`}
           </span>
           <span className="footer__links">
+            {info.whatsapp && (
+              <a className="footer__telefone" href={linkTelefone(info.whatsapp)}>
+                <Phone aria-hidden="true" size={15} />
+                {formatarTelefone(info.whatsapp)}
+              </a>
+            )}
             <a href="/cookies">Política de cookies</a>
             {rodapeExtra}
           </span>
