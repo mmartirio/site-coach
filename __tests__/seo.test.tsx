@@ -41,7 +41,7 @@ describe("dados estruturados (schema.org)", () => {
     expect(d["@type"]).toBe("ProfessionalService");
     expect(d.url).toBe("https://www.coach.com.br/");
     expect(d.telephone).toBe(`+${conteudoPadrao.info.whatsapp}`);
-    expect(d.image).toBe("https://www.coach.com.br/og");
+    expect(d.image).toBe(`https://www.coach.com.br${conteudoPadrao.topo.imagem}`);
     const nomes = d.hasOfferCatalog!.itemListElement.map((o) => o.itemOffered.name);
     expect(nomes).toContain("Coach Pessoal e Profissional");
     expect(nomes).toContain("Liderança com Propósito");
@@ -55,6 +55,7 @@ describe("dados estruturados (schema.org)", () => {
 
   it("imagem de compartilhamento: painel → foto do topo → imagem gerada", () => {
     const site = clonar();
+    site.topo.imagem = "";
     expect(imagemCompartilhamento(site)).toBe("/og");
     site.topo.imagem = "/uploads/topo.jpg";
     expect(imagemCompartilhamento(site)).toBe("/uploads/topo.jpg");

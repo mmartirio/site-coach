@@ -11,7 +11,7 @@ describe("CTA", () => {
     const cta = document.getElementById("cta-empresas")!;
     expect(within(cta).getByRole("heading", { level: 2 })).toHaveTextContent("Leve esta transformação para a sua empresa");
     const principal = within(cta).getByRole("link", { name: "Solicitar proposta" });
-    expect(principal.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511999999999\?text=/);
+    expect(principal.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511980319745\?text=/);
     expect(principal).toHaveAttribute("target", "_blank");
     const secundario = within(cta).getByRole("link", { name: "Ver serviços" });
     expect(secundario).toHaveAttribute("href", "#servicos");

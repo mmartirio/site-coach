@@ -197,8 +197,8 @@ function AbaAparencia({ tema, editar }: { tema: Tema; editar: Editar }) {
       </details>
 
       <h2>Fontes</h2>
-      {(["fonteTitulos", "fonteTexto"] as const).map((campo) => (
-        <Campo key={campo} rotulo={campo === "fonteTitulos" ? "Fonte dos títulos" : "Fonte do texto"}>
+      {(["fonteTitulos", "fonteTexto", "fonteLogo"] as const).map((campo) => (
+        <Campo key={campo} rotulo={{ fonteTitulos: "Fonte dos títulos", fonteTexto: "Fonte do texto", fonteLogo: "Fonte do logo (nome)" }[campo]}>
           <select value={tema[campo]} onChange={(e) => editar((s) => void (s.tema[campo] = e.target.value as Tema[typeof campo]))}>
             {CHAVES_FONTES.map((f) => (
               <option key={f} value={f}>
@@ -220,6 +220,8 @@ function AbaInfo({ site, editar }: { site: Site; editar: Editar }) {
       <h2>Informações gerais</h2>
       <CampoTexto rotulo="Nome (aparece no topo do site)" valor={info.nome} onChange={campo("nome")} />
       <CampoTexto rotulo="Título profissional" valor={info.titulo} onChange={campo("titulo")} />
+      <CampoTexto rotulo="Especialidades (aparece no rodapé)" placeholder="Ex.: Analista Comportamental DISC | Job Hunter" valor={info.especialidades} onChange={campo("especialidades")} />
+      <CampoImagem rotulo="Logo (opcional, PNG com fundo transparente)" valor={info.logo} onChange={campo("logo")} />
       <CampoArea
         rotulo="Descrição para o Google"
         dica="Texto curto que aparece nos resultados de busca e ao compartilhar o link."
@@ -294,12 +296,19 @@ function CamposGoogle({ site, editar }: { site: Site; editar: Editar }) {
 
 function CamposTopo({ site, editar }: { site: Site; editar: Editar }) {
   const { topo } = site;
-  const campo = (k: Exclude<keyof Site["topo"], "blocos">) => (v: string) => editar((s) => void (s.topo[k] = v));
+  const campo = (k: Exclude<keyof Site["topo"], "blocos" | "conversa">) => (v: string) => editar((s) => void (s.topo[k] = v));
   return (
     <>
       <CampoTexto rotulo="Texto pequeno acima do título" valor={topo.rotulo} onChange={campo("rotulo")} />
       <CampoTexto rotulo="Título principal" valor={topo.titulo} onChange={campo("titulo")} />
-      <CampoArea rotulo="Subtítulo" linhas={3} valor={topo.subtitulo} onChange={campo("subtitulo")} />
+      <CampoArea rotulo="Subtítulo" dica="Usado quando a conversa abaixo está vazia." linhas={3} valor={topo.subtitulo} onChange={campo("subtitulo")} />
+      <CampoArea
+        rotulo="Conversa do topo"
+        dica="Uma mensagem por linha (até 8). Elas aparecem uma a uma, como num chat, com “digitando…”."
+        linhas={5}
+        valor={topo.conversa.join("\n")}
+        onChange={(v) => editar((s) => void (s.topo.conversa = v.split("\n").slice(0, 8)))}
+      />
       <CampoTexto rotulo="Texto do botão" dica="O botão abre o WhatsApp. Deixe vazio para esconder." valor={topo.botaoTexto} onChange={campo("botaoTexto")} />
       <CampoArea rotulo="Mensagem que já vem escrita no WhatsApp" linhas={2} valor={topo.mensagemWhatsapp} onChange={campo("mensagemWhatsapp")} />
       <CampoImagem rotulo="Foto do topo (opcional)" valor={topo.imagem} onChange={campo("imagem")} />
@@ -520,6 +529,12 @@ function EditorSecao({
 
   return (
     <div className="adm-secao__corpo">
+      <CampoTexto
+        rotulo="Pergunta do visitante (opcional)"
+        dica="Aparece como um balão de chat antes da seção, como se o visitante perguntasse."
+        valor={secao.pergunta}
+        onChange={(v) => editarSecao((s) => void (s.pergunta = v))}
+      />
       <CampoTexto rotulo="Título" valor={secao.titulo} onChange={(v) => editarSecao((s) => void (s.titulo = v))} />
       <div className="adm-linha">
         <Alternar rotulo="Visível no site" valor={secao.visivel} onChange={(v) => editarSecao((s) => void (s.visivel = v))} />
@@ -547,6 +562,12 @@ function EditorSecao({
       {secao.tipo === "texto" && (
         <>
           <CampoArea rotulo="Texto" dica="Deixe uma linha em branco para começar um novo parágrafo." linhas={7} valor={secao.texto} onChange={texto("texto")} />
+          <Campo rotulo="Como mostrar o texto">
+            <select value={secao.estilo} onChange={(e) => texto("estilo")(e.target.value)}>
+              <option value="normal">Parágrafos normais</option>
+              <option value="conversa">Conversa (cada parágrafo vira um balão, com “digitando…”)</option>
+            </select>
+          </Campo>
           <CampoImagem rotulo="Imagem" valor={secao.imagem} onChange={texto("imagem")} />
           <Campo rotulo="Posição da imagem">
             <select value={secao.imagemLado} onChange={(e) => texto("imagemLado")(e.target.value)}>

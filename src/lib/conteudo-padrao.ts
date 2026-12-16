@@ -33,10 +33,10 @@ const NOMES_TIPO: Record<TipoSecao, string> = {
 export const nomeDoTipo = (t: TipoSecao) => NOMES_TIPO[t];
 
 export function novaSecao(tipo: TipoSecao): Secao {
-  const base = { id: novoId(), titulo: `Nova seção (${NOMES_TIPO[tipo]})`, visivel: true, noMenu: false, fundo: "claro" as const, blocos: [] };
+  const base = { id: novoId(), titulo: `Nova seção (${NOMES_TIPO[tipo]})`, visivel: true, noMenu: false, fundo: "claro" as const, pergunta: "", blocos: [] };
   switch (tipo) {
     case "texto":
-      return { ...base, tipo, texto: "Escreva aqui o conteúdo da seção.", imagem: "", imagemLado: "esquerda" };
+      return { ...base, tipo, texto: "Escreva aqui o conteúdo da seção.", imagem: "", imagemLado: "esquerda", estilo: "normal" };
     case "cards":
       return { ...base, tipo, introducao: "", itens: [novoItem({ icone: "sparkles", titulo: "Novo card", texto: "Descrição do card." })] };
     case "eventos":
@@ -73,34 +73,38 @@ export function novaSecao(tipo: TipoSecao): Secao {
 
 export const conteudoPadrao: Site = {
   tema: {
-    corPrimaria: "#7a3e65",
-    corPrimariaEscura: "#5a2a4a",
-    corDestaque: "#e8a87c",
-    corTexto: "#2d2a32",
-    corTextoSuave: "#6b6570",
-    corFundo: "#fffaf6",
-    corFundoSuave: "#f6ece6",
-    corTitulos: "#5a2a4a",
-    corCartao: "#fdf6f9",
+    corPrimaria: "#9e4f5f",
+    corPrimariaEscura: "#7d3b49",
+    corDestaque: "#b66574",
+    corTexto: "#332b2d",
+    corTextoSuave: "#665d5f",
+    corFundo: "#fdfcfc",
+    corFundoSuave: "#f1f0f0",
+    corTitulos: "#8a4151",
+    corCartao: "#faf5f6",
     corTextoBotao: "#ffffff",
-    fonteTitulos: "georgia",
-    fonteTexto: "sistema",
+    fonteTitulos: "outfit",
+    fonteTexto: "outfit",
+    fonteLogo: "yellowtail",
   },
   info: {
-    nome: "Nome da Coach",
-    titulo: "Coach Pessoal e Profissional",
-    descricao: "Coaching pessoal e profissional, treinamentos e palestras.",
-    email: "contato@seudominio.com.br",
-    whatsapp: "5511999999999",
-    instagram: "https://instagram.com/seuperfil",
+    nome: "Juliana Cerqueira",
+    titulo: "Coach de Desenvolvimento Pessoal e Profissional",
+    descricao: "Juliana Cerqueira: Coach de Desenvolvimento Pessoal e Profissional, Analista Comportamental DISC, Job Hunter e gestão administrativa e financeira para MEI.",
+    email: "julianacerqueiracoach@gmail.com",
+    whatsapp: "5511980319745",
+    instagram: "https://instagram.com/julianacerqueiracoach",
+    especialidades: "Analista Comportamental DISC | Job Hunter",
+    logo: "/imagens/logo-juliana-horizontal-simples-vinho.svg",
   },
   topo: {
-    rotulo: "Coach Pessoal e Profissional",
+    rotulo: "Coach de Desenvolvimento Pessoal e Profissional",
     titulo: "Clareza para decidir. Coragem para agir.",
     subtitulo: "Coaching individual, treinamentos e palestras para quem quer crescer na vida e na carreira.",
     botaoTexto: "Agendar conversa gratuita",
     mensagemWhatsapp: "Olá! Gostaria de agendar uma conversa inicial.",
-    imagem: "",
+    imagem: "/imagens/juliana-coach-notebook.png",
+    conversa: [],
     blocos: [],
   },
   secoes: [
@@ -111,11 +115,13 @@ export const conteudoPadrao: Site = {
       visivel: true,
       noMenu: true,
       fundo: "claro",
+      pergunta: "",
       blocos: [],
       imagem: "",
       imagemLado: "esquerda",
+      estilo: "normal",
       texto:
-        "Ajudo pessoas e equipes a ganharem clareza, tomarem decisões com confiança e transformarem objetivos em resultados concretos.\n\nMeu trabalho une escuta atenta, ferramentas de coaching e um plano de ação prático, respeitando o seu ritmo e a sua história.",
+        "Sou Juliana Cerqueira, coach de desenvolvimento pessoal e profissional, analista comportamental DISC e job hunter. Acompanho pessoas e equipes que desejam tomar decisões com mais clareza e transformar objetivos em resultados concretos, na vida e na carreira.\n\nNo coaching, combino escuta atenta, ferramentas consolidadas e um plano de ação prático, sempre respeitando o ritmo e a história de cada cliente. A análise comportamental DISC complementa esse processo, revelando pontos fortes, estilos de comunicação e oportunidades de desenvolvimento.\n\nComo job hunter, oriento profissionais em busca de recolocação ou transição de carreira, do posicionamento no mercado à preparação para processos seletivos.\n\nTambém atuo na gestão administrativa e financeira de microempreendedores individuais (MEI), cuidando de obrigações como a declaração anual, a emissão do DAS e a regularização de pendências, para que o empreendedor possa se dedicar ao crescimento do seu negócio.\n\nPor meio de palestras e treinamentos, levo esses conteúdos também a empresas, escolas e eventos.",
     },
     {
       id: "servicos",
@@ -124,11 +130,13 @@ export const conteudoPadrao: Site = {
       visivel: true,
       noMenu: true,
       fundo: "suave",
+      pergunta: "",
       blocos: [],
       introducao: "",
       itens: [
         novoItem({
           id: "i-coach",
+          imagem: "/imagens/servico-coaching.jpg",
           icone: "brain",
           titulo: "Coach Pessoal e Profissional",
           texto: "Sessões individuais para quem quer evoluir na carreira, mudar de rumo ou reorganizar a vida com mais propósito.",
@@ -140,7 +148,21 @@ export const conteudoPadrao: Site = {
           ],
         }),
         novoItem({
+          id: "i-mei",
+          imagem: "/imagens/servico-mei.jpg",
+          icone: "briefcase",
+          titulo: "Gestão Administrativa e Financeira para MEI",
+          texto: "Deixe a burocracia comigo e foque no crescimento do seu negócio.",
+          lista: [
+            "Declaração Anual do MEI (DASN-SIMEI)",
+            "Emissão do DAS mensal e organização do faturamento",
+            "Regularização de pendências e parcelamento de débitos",
+            "Apoio administrativo mensal",
+          ],
+        }),
+        novoItem({
           id: "i-treinamentos",
+          imagem: "/imagens/servico-palestras.jpg",
           icone: "target",
           titulo: "Treinamentos e Palestras",
           texto: "Conteúdos sob medida para empresas, escolas e eventos que querem engajar e desenvolver pessoas.",
@@ -160,6 +182,7 @@ export const conteudoPadrao: Site = {
       visivel: true,
       noMenu: true,
       fundo: "claro",
+      pergunta: "",
       blocos: [],
       introducao: "Próximos eventos. Clique no card para fazer a sua inscrição.",
       botaoTexto: "Inscreva-se",
@@ -195,6 +218,7 @@ export const conteudoPadrao: Site = {
       visivel: true,
       noMenu: false,
       fundo: "destaque",
+      pergunta: "",
       blocos: [],
       texto: "Palestras e treinamentos sob medida para equipes e lideranças. Conte o seu desafio e receba uma proposta.",
       botaoTexto: "Solicitar proposta",
@@ -205,19 +229,20 @@ export const conteudoPadrao: Site = {
       botao2Link: "#servicos",
     },
     {
-      id: "como-funciona",
-      tipo: "etapas",
-      titulo: "Como funciona",
+      id: "conquistas",
+      tipo: "cards",
+      titulo: "O que você conquista",
       visivel: true,
       noMenu: true,
       fundo: "suave",
+      pergunta: "",
       blocos: [],
-      introducao: "",
+      introducao: "Cada processo é único, mas os ganhos aparecem em todas as áreas da vida.",
       itens: [
-        novoItem({ id: "i-etapa-1", titulo: "Conversa inicial", texto: "Um bate-papo gratuito para entender o seu momento e seus objetivos." }),
-        novoItem({ id: "i-etapa-2", titulo: "Plano personalizado", texto: "Definimos juntos o formato, a frequência e as metas do processo." }),
-        novoItem({ id: "i-etapa-3", titulo: "Acompanhamento", texto: "Sessões com ferramentas práticas e tarefas entre os encontros." }),
-        novoItem({ id: "i-etapa-4", titulo: "Resultados", texto: "Avaliamos a evolução e consolidamos as conquistas." }),
+        novoItem({ id: "i-conquista-1", icone: "eye", titulo: "Clareza", texto: "Entender o seu momento atual e definir, com segurança, onde você quer chegar." }),
+        novoItem({ id: "i-conquista-2", icone: "compass", titulo: "Direção", texto: "Um plano de ação prático, com metas claras e prioridades bem definidas." }),
+        novoItem({ id: "i-conquista-3", icone: "mountain", titulo: "Autoconfiança", texto: "Superar bloqueios, reconhecer os seus pontos fortes e agir com mais segurança." }),
+        novoItem({ id: "i-conquista-4", icone: "trophy", titulo: "Resultados", texto: "Conquistas concretas na vida pessoal, na carreira e no seu negócio." }),
       ],
     },
     {
@@ -227,6 +252,7 @@ export const conteudoPadrao: Site = {
       visivel: true,
       noMenu: true,
       fundo: "destaque",
+      pergunta: "",
       blocos: [],
       texto: "A primeira conversa é gratuita e sem compromisso.",
       botaoTexto: "Falar no WhatsApp",
