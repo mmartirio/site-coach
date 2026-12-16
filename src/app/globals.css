@@ -417,9 +417,9 @@ p + p { margin-top: 1rem; }
     transition-delay: calc(var(--ordem, 0) * 120ms); }
   .anima [data-efeito]:not(.visivel) { opacity: 0; }
   .anima [data-efeito="subir"]:not(.visivel) { translate: 0 36px; }
-  .anima [data-efeito="leque"]:not(.visivel) { translate: 0 70px; rotate: y calc((var(--ordem, 0) - 1) * 28deg); scale: 0.88; filter: blur(6px); }
+  .anima [data-efeito="leque"]:not(.visivel) { translate: 0 40px; scale: 0.96; filter: blur(4px); }
   .anima [data-efeito="virar"] { transform-origin: center bottom; }
-  .anima [data-efeito="virar"]:not(.visivel) { rotate: x -55deg; translate: 0 40px; }
+  .anima [data-efeito="virar"]:not(.visivel) { translate: 0 40px; scale: 0.96; filter: blur(4px); }
   .anima [data-efeito="lado"]:not(.visivel) { translate: -60px 0; }
   .anima [data-efeito="zoom"]:not(.visivel) { scale: 0.6; rotate: calc((var(--ordem, 0) - 2) * 3deg); }
   .anima [data-efeito="foto"]:not(.visivel) { scale: 0.7; rotate: -8deg; filter: blur(4px); }
@@ -623,3 +623,24 @@ p + p { margin-top: 1rem; }
 .section--cta .titulo__script { background: none; }
 .titulo h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: 0; }
 .titulo__script { font-size: 1em; }
+
+/* Sem tarja atrás dos títulos */
+.titulo__texto, .section--cta .titulo__texto, .titulo__script, .section--cta .titulo__script { background: none; }
+
+/* Cards de Serviços e de Treinamentos: entrada e hover mais suaves */
+@media (prefers-reduced-motion: no-preference) {
+  .anima .card[data-efeito], .anima .evento[data-efeito] {
+    transition: opacity 1.1s cubic-bezier(.16,1,.3,1), translate 1.1s cubic-bezier(.16,1,.3,1), scale 1.1s cubic-bezier(.16,1,.3,1), filter 0.9s ease,
+      box-shadow 0.5s ease;
+    transition-delay: calc(var(--ordem, 0) * 140ms);
+  }
+  .evento { transition: translate 0.5s cubic-bezier(.16,1,.3,1), box-shadow 0.5s ease; }
+  .evento:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgb(125 59 73 / 0.16); }
+  .evento .evento__imagem img { transition: transform 0.9s cubic-bezier(.16,1,.3,1); }
+  .evento:hover .evento__imagem img { transform: scale(1.04); }
+  .card__miolo { transition: transform 1s cubic-bezier(.65,0,.35,1); }
+  .card--vira:hover .card__miolo, .card--vira:focus .card__miolo, .card--vira:focus-within .card__miolo { transform: rotateY(180deg) translateZ(0); }
+  .card--vira .card__frente, .card--vira .card__verso { transition: box-shadow 0.6s ease; }
+  .card--vira:hover .card__verso { box-shadow: 0 26px 50px rgb(125 59 73 / 0.2); }
+}
+.evento--link:hover, .evento--link:focus-visible { transform: none; }
