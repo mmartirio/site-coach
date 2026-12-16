@@ -678,3 +678,7 @@ p + p { margin-top: 1rem; }
 
 /* CTA flutuante: fundo vinho com o ícone do WhatsApp em branco */
 .cta-flutuante { background: linear-gradient(135deg, var(--cor-primaria), #7d3b49); padding: 0 15px; }
+
+/* Crédito de desenvolvimento: linha própria, discreta, no fim do rodapé */
+.footer__dev { flex-basis: 100%; text-align: center; font-size: 0.8rem; padding-top: 0.75rem; border-top: 1px solid rgb(158 79 95 / 0.12); color: var(--cor-suave); text-decoration: none; }
+.footer__dev:hover, .footer__dev:focus-visible { color: var(--cor-primaria); text-decoration: underline; }

@@ -120,6 +120,14 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
             <a href="/cookies">Política de cookies</a>
             {rodapeExtra}
           </span>
+          <a
+            className="footer__dev"
+            href={whatsappLink("5579991071656", "Olá! Vi o site da Juliana Cerqueira e gostaria de falar sobre um projeto.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Desenvolvimento por Martirio Soluções em Tecnologia
+          </a>
         </div>
       </footer>
     </>
