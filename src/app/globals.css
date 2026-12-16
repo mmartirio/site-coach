@@ -706,3 +706,17 @@ p + p { margin-top: 1rem; }
 /* Botão com ícone (Instagram em "Vamos conversar?") */
 .btn--icone { display: inline-flex; align-items: center; gap: 0.5rem; }
 .btn--icone svg { flex: none; }
+
+/* Foto do topo, arco lilás e círculo formam um único bloco: entram e se movem juntos */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.anima) .hero__imagem--recorte, .anima .hero__foto.visivel .hero__imagem--recorte,
+  html:not(.anima) .hero__foto::before, .anima .hero__foto.visivel::before,
+  html:not(.anima) .hero__foto::after, .anima .hero__foto.visivel::after { animation: none; }
+  .anima .hero__foto:not(.visivel) .hero__imagem--recorte, .anima .hero__foto:not(.visivel)::before, .anima .hero__foto:not(.visivel)::after { opacity: 1; }
+  html:not(.anima) .hero__foto, .anima .hero__foto.visivel { animation: foto-bloco 1.6s 0.15s cubic-bezier(.16,1,.3,1) both; }
+  .anima .hero__foto[data-efeito]:not(.visivel) { opacity: 0; }
+}
+@keyframes foto-bloco {
+  from { opacity: 0; translate: 0 32px; scale: 0.96; filter: blur(6px); }
+  to { opacity: 1; translate: none; scale: none; filter: none; }
+}
