@@ -1,7 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { SiteView } from "@/components/site/SiteView";
-import { conteudoPadrao, novaSecao, novoItem } from "@/lib/conteudo-padrao";
+import { conteudoPadrao as conteudoBase, novaSecao, novoItem, eventosExemplo } from "@/lib/conteudo-padrao";
 import { siteSchema, type Secao, type Site } from "@/lib/schema";
+
+// O conteúdo padrão começa sem eventos abertos; estes testes usam os eventos de exemplo.
+const conteudoPadrao = structuredClone(conteudoBase);
+for (const s of conteudoPadrao.secoes) if (s.tipo === "eventos") s.itens = structuredClone(eventosExemplo);
 
 const clonar = (): Site => structuredClone(conteudoPadrao);
 const eventosDe = (site: Site) => {

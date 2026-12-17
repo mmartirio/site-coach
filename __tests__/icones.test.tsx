@@ -1,8 +1,12 @@
 import { render } from "@testing-library/react";
 import { SiteView } from "@/components/site/SiteView";
-import { conteudoPadrao } from "@/lib/conteudo-padrao";
+import { conteudoPadrao as conteudoBase, eventosExemplo } from "@/lib/conteudo-padrao";
 import { Icone, ICONES, iconePorNome } from "@/lib/icones";
 import type { Site } from "@/lib/schema";
+
+// O conteúdo padrão começa sem eventos abertos; estes testes usam os eventos de exemplo.
+const conteudoPadrao = structuredClone(conteudoBase);
+for (const s of conteudoPadrao.secoes) if (s.tipo === "eventos") s.itens = structuredClone(eventosExemplo);
 
 describe("ícones Lucide", () => {
   it("todos os ícones do catálogo existem na biblioteca", () => {

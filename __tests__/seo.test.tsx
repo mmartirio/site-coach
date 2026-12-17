@@ -2,9 +2,13 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Analytics, CHAVE_CONSENTIMENTO } from "@/components/Analytics";
 import { BotaoCookies } from "@/components/BotaoCookies";
 import { SiteView } from "@/components/site/SiteView";
-import { conteudoPadrao } from "@/lib/conteudo-padrao";
+import { conteudoPadrao as conteudoBase, eventosExemplo } from "@/lib/conteudo-padrao";
 import { siteSchema, type Site } from "@/lib/schema";
 import { dadosEstruturados, imagemCompartilhamento, jsonLd } from "@/lib/seo";
+
+// O conteúdo padrão começa sem eventos abertos; estes testes usam os eventos de exemplo.
+const conteudoPadrao = structuredClone(conteudoBase);
+for (const s of conteudoPadrao.secoes) if (s.tipo === "eventos") s.itens = structuredClone(eventosExemplo);
 
 jest.mock("next/headers", () => ({ headers: jest.fn() }));
 

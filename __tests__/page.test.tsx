@@ -1,8 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import { SiteView } from "@/components/site/SiteView";
-import { conteudoPadrao } from "@/lib/conteudo-padrao";
+import { conteudoPadrao as conteudoBase, eventosExemplo } from "@/lib/conteudo-padrao";
 import type { Site } from "@/lib/schema";
 import { whatsappLink } from "@/lib/utils";
+
+// O conteúdo padrão começa sem eventos abertos; estes testes usam os eventos de exemplo.
+const conteudoPadrao = structuredClone(conteudoBase);
+for (const s of conteudoPadrao.secoes) if (s.tipo === "eventos") s.itens = structuredClone(eventosExemplo);
 
 const clonar = (): Site => structuredClone(conteudoPadrao);
 
@@ -79,6 +83,18 @@ describe("Seção de eventos (Treinamentos e Palestras)", () => {
     const secao = document.getElementById("treinamentos-e-palestras")!;
     expect(within(secao).queryAllByRole("link")).toHaveLength(0);
     expect(within(secao).getAllByText("Inscrições em breve")).toHaveLength(2);
+  });
+});
+
+describe("Treinamentos e Palestras sem eventos abertos", () => {
+  it("avisa que não há inscrições abertas e oferece contratar um treinamento ou uma palestra", () => {
+    render(<SiteView site={conteudoBase} />);
+    const secao = document.getElementById("treinamentos-e-palestras")!;
+    expect(within(secao).getByText("No momento, não há treinamentos ou palestras com inscrições abertas.")).toBeInTheDocument();
+    expect(within(secao).queryByText(/Clique no card/)).toBeNull();
+    const botao = within(secao).getByRole("link", { name: "Solicitar treinamento ou palestra" });
+    expect(botao.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5511980319745\?text=/);
+    expect(botao).toHaveAttribute("target", "_blank");
   });
 });
 

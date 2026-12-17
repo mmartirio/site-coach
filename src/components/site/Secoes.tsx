@@ -217,6 +217,31 @@ function CardEvento({ item: ev, acao }: { item: Item; acao: string }) {
 
 function SecaoEventos({ secao, site }: Props<"eventos">) {
   const acao = secao.botaoTexto || "Inscreva-se";
+  if (secao.itens.length === 0) {
+    // Sem eventos abertos: avisa e convida a contratar um treinamento ou uma palestra.
+    return (
+      <div className="container">
+        <Cabecalho secao={secao} site={site} />
+        <div className="eventos-vazio">
+          <p className="eventos-vazio__aviso">No momento, não há treinamentos ou palestras com inscrições abertas.</p>
+          <p>
+            Quer levar um treinamento para a sua equipe ou uma palestra para a sua empresa, instituição ou evento? Desenvolvo
+            conteúdos sob medida para o seu público. Conte o seu objetivo e receba uma proposta.
+          </p>
+          {site.info.whatsapp && (
+            <a
+              className="btn"
+              href={whatsappLink(site.info.whatsapp, "Olá, Juliana! Gostaria de uma proposta de treinamento ou palestra para a minha equipe.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar treinamento ou palestra
+            </a>
+          )}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="container">
       <Cabecalho secao={secao} site={site} introducao={secao.introducao} />

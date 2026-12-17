@@ -224,30 +224,7 @@ export const conteudoPadrao: Site = {
       blocos: [],
       introducao: "Próximos eventos. Clique no card para fazer a sua inscrição.",
       botaoTexto: "Inscreva-se",
-      itens: [
-        novoItem({
-          id: "i-evento-1",
-          formato: "treinamento",
-          titulo: "Liderança com Propósito",
-          texto: "Um encontro prático para líderes que querem engajar equipes com clareza, empatia e foco em resultados.",
-          imagem: "/imagens/evento-1.svg",
-          data: "Sábado, 05/12 · 9h às 13h",
-          local: "Online, ao vivo",
-          duracao: "4 horas",
-          lista: ["Comunicação que engaja", "Feedback e conversas difíceis", "Plano de ação para a sua equipe"],
-          link: "",
-        }),
-        novoItem({
-          id: "i-evento-2",
-          formato: "palestra",
-          titulo: "Produtividade sem Ansiedade",
-          texto: "Como organizar a rotina, priorizar o que importa e manter o equilíbrio entre vida pessoal e profissional.",
-          imagem: "/imagens/evento-2.svg",
-          data: "Quinta, 10/12 · 19h",
-          local: "São Paulo (SP)",
-          link: "",
-        }),
-      ],
+      itens: [],
     },
     {
       id: "cta-empresas",
@@ -300,3 +277,29 @@ export const conteudoPadrao: Site = {
   rodape: "",
   seo: { urlSite: "", googleVerificacao: "", googleAnalyticsId: "", imagemCompartilhamento: "" },
 };
+
+/** Exemplos de eventos (modelo para o painel e para os testes). Por padrão a seção começa sem eventos abertos. */
+export const eventosExemplo = [
+  novoItem({
+    id: "i-evento-1",
+    formato: "treinamento",
+    titulo: "Liderança com Propósito",
+    texto: "Um encontro prático para líderes que querem engajar equipes com clareza, empatia e foco em resultados.",
+    imagem: "/imagens/evento-1.svg",
+    data: "Sábado, 05/12 · 9h às 13h",
+    local: "Online, ao vivo",
+    duracao: "4 horas",
+    lista: ["Comunicação que engaja", "Feedback e conversas difíceis", "Plano de ação para a sua equipe"],
+    link: "",
+  }),
+  novoItem({
+    id: "i-evento-2",
+    formato: "palestra",
+    titulo: "Produtividade sem Ansiedade",
+    texto: "Como organizar a rotina, priorizar o que importa e manter o equilíbrio entre vida pessoal e profissional.",
+    imagem: "/imagens/evento-2.svg",
+    data: "Quinta, 10/12 · 19h",
+    local: "São Paulo (SP)",
+    link: "",
+  }),
+];
