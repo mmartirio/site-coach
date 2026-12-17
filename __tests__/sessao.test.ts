@@ -1,6 +1,7 @@
 /** @jest-environment node */
 import { credenciaisCorretas, criarToken, DURACAO_SESSAO_MS, painelConfigurado, tokenValido } from "@/lib/sessao";
 import { detectarTipoImagem } from "@/lib/imagens";
+import { liberarTentativas, registrarTentativa, zerarLimites } from "@/lib/limite";
 
 describe("sessão do painel", () => {
   const original = { ...process.env };
@@ -58,6 +59,49 @@ describe("sessão do painel", () => {
     expect(tokenValido(token)).toBe(true);
     process.env.ADMIN_EMAIL = "nova@exemplo.com.br";
     expect(tokenValido(token)).toBe(false);
+  });
+});
+
+describe("senhas recusadas", () => {
+  const original = { ...process.env };
+  afterEach(() => {
+    process.env = { ...original };
+  });
+  const com = (senha: string, ambiente: string) => {
+    Object.assign(process.env, { ADMIN_EMAIL: "a@b.c", ADMIN_PASSWORD: senha, NODE_ENV: ambiente });
+    return painelConfigurado();
+  };
+
+  it("a senha do .env.example nunca ativa o painel", () => {
+    expect(com("troque-esta-senha", "development")).toBe(false);
+    expect(com("troque-esta-senha", "production")).toBe(false);
+  });
+
+  it("em produção a senha precisa de 10 caracteres", () => {
+    expect(com("curta1234", "production")).toBe(false);
+    expect(com("longa12345", "production")).toBe(true);
+  });
+});
+
+describe("limite de tentativas de login", () => {
+  beforeEach(() => zerarLimites());
+
+  it("bloqueia o IP depois de 5 tentativas e libera após 15 minutos", () => {
+    for (let i = 0; i < 5; i++) expect(registrarTentativa("1.1.1.1", 1000)).toBe(true);
+    expect(registrarTentativa("1.1.1.1", 1000)).toBe(false);
+    expect(registrarTentativa("2.2.2.2", 1000)).toBe(true);
+    expect(registrarTentativa("1.1.1.1", 1000 + 15 * 60 * 1000 + 1)).toBe(true);
+  });
+
+  it("trocar de IP não escapa do limite geral", () => {
+    for (let i = 0; i < 50; i++) expect(registrarTentativa(`ip-${i}`, 1000)).toBe(true);
+    expect(registrarTentativa("ip-novo", 1000)).toBe(false);
+  });
+
+  it("login correto zera a contagem do IP", () => {
+    for (let i = 0; i < 5; i++) registrarTentativa("1.1.1.1", 1000);
+    liberarTentativas("1.1.1.1");
+    expect(registrarTentativa("1.1.1.1", 1000)).toBe(true);
   });
 });
 

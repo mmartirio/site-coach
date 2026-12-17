@@ -9,3 +9,5 @@ data
 .env
 
 .vercel
+.claude-tmp
+RELATORIO-SEGURANCA.md

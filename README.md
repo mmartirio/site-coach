@@ -61,7 +61,7 @@ A pré-visualização ao lado atualiza enquanto se edita; nada vai para o site a
 | Variável | Obrigatória | Descrição |
 | --- | --- | --- |
 | `ADMIN_EMAIL` | sim | E-mail de acesso ao painel |
-| `ADMIN_PASSWORD` | sim | Senha do painel |
+| `ADMIN_PASSWORD` | sim | Senha do painel. Em produção, mínimo de 10 caracteres; a senha do `.env.example` não é aceita |
 | `SESSION_SECRET` | não | Segredo da sessão. Sem ele, é derivado do e-mail e da senha |
 | `COOKIE_SECURE` | não | `false` só para testar por http num IP da rede (em produção o login exige HTTPS) |
 | `SITE_URL` | não | Endereço público. O campo "Endereço do site" do painel tem prioridade |
@@ -120,7 +120,8 @@ O deploy fica desligado até a variável `DEPLOY_HOST` existir. Em **Settings �
 | Secret | `GHCR_TOKEN` | Token com `read:packages` (dispensável se o pacote no GHCR for público) |
 
 No servidor: Docker com Compose e um arquivo `.env` na pasta de deploy com `ADMIN_EMAIL`, `ADMIN_PASSWORD` e,
-de preferência, `SITE_URL`. O site sobe na porta 3010; coloque um proxy com HTTPS (Nginx, Caddy, Traefik) na frente.
+de preferência, `SITE_URL`. O site sobe na porta 3010, acessível só pelo próprio servidor (`127.0.0.1`); coloque um proxy com
+HTTPS (Nginx, Caddy, Traefik) na frente. Para escutar em outro endereço, defina `BIND_ADDR` no `.env`.
 O ambiente `producao` pode exigir aprovação manual em **Settings › Environments**.
 
 ## Vercel (vitrine)

@@ -15,7 +15,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         {!painelConfigurado() ? (
           <p className="adm-erro">
             O painel está desativado: defina as variáveis <code>ADMIN_EMAIL</code> e <code>ADMIN_PASSWORD</code> (no arquivo{" "}
-            <code>.env.local</code> ou no Docker) e reinicie o servidor.
+            <code>.env.local</code> ou no Docker) e reinicie o servidor. A senha de exemplo não é aceita e, em produção, a senha precisa de pelo menos 10 caracteres.
           </p>
         ) : (
           <>
@@ -27,7 +27,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
               <span>Senha</span>
               <CampoSenha />
             </label>
-            {erro && <p className="adm-erro">E-mail ou senha incorretos.</p>}
+            {erro && <p className="adm-erro">{erro === "limite" ? "Muitas tentativas. Aguarde 15 minutos e tente de novo." : "E-mail ou senha incorretos."}</p>}
             <button className="adm-btn adm-btn--primario" type="submit">
               Entrar
             </button>

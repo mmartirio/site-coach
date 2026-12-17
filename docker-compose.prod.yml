@@ -2,7 +2,7 @@ services:
   site:
     image: ghcr.io/mmartirio/site-coach:${TAG:-latest}
     ports:
-      - "3010:3000"
+      - "${BIND_ADDR:-127.0.0.1}:3010:3000"
     environment:
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Defina ADMIN_EMAIL no arquivo .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no arquivo .env}

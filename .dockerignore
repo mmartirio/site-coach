@@ -11,3 +11,5 @@ data
 .env.local
 .github
 docker-compose.prod.yml
+.claude-tmp
+RELATORIO-SEGURANCA.md

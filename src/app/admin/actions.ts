@@ -1,22 +1,32 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { estaLogado } from "@/lib/auth";
 import { armazenamentoPermanente, AVISO_SEM_ARMAZENAMENTO, salvarSite } from "@/lib/armazenamento";
+import { liberarTentativas, registrarTentativa } from "@/lib/limite";
 import { siteSchema } from "@/lib/schema";
 import { COOKIE_SESSAO, credenciaisCorretas, criarToken, DURACAO_SESSAO_MS } from "@/lib/sessao";
 
 const cookieSeguro = () => process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false";
 
+async function ipDoCliente(): Promise<string> {
+  const h = await headers();
+  return h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "desconhecido";
+}
+
 export async function entrar(formData: FormData) {
+  const ip = await ipDoCliente();
+  if (!registrarTentativa(ip)) redirect("/admin/login?erro=limite");
+
   const email = String(formData.get("email") ?? "");
   const senha = String(formData.get("senha") ?? "");
   if (!credenciaisCorretas(email, senha)) {
     await new Promise((r) => setTimeout(r, 1000));
     redirect("/admin/login?erro=1");
   }
+  liberarTentativas(ip);
   (await cookies()).set(COOKIE_SESSAO, criarToken(), {
     httpOnly: true,
     sameSite: "lax",
