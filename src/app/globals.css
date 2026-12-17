@@ -1,3 +1,18 @@
+/* Desempenho (CLS): fonte local com as medidas da Outfit, usada enquanto a Outfit carrega,
+   para o texto não mudar de tamanho quando a fonte chega. */
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica"), local("Roboto");
+  font-weight: 100 500;
+  size-adjust: 99.21%; ascent-override: 100.8%; descent-override: 26.21%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold"), local("Roboto Bold");
+  font-weight: 600 900;
+  size-adjust: 95.4%; ascent-override: 104.82%; descent-override: 27.25%; line-gap-override: 0%;
+}
+
 :root {
   --cor-primaria: #9e4f5f;
   --cor-primaria-escura: #7d3b49;
@@ -746,4 +761,15 @@ p + p { margin-top: 1rem; }
   .card li { transition-delay: calc(var(--n, 0) * 0.3s); }
   .card ul { transition-delay: 1s; }
   .card:hover ul, .card:focus-within ul, .card:focus ul { transition-delay: 0s; }
+}
+
+/* Desempenho (CLS): reserva o espaço da foto do topo antes de ela carregar.
+   "auto L / A" usa a proporção real quando a imagem chega e esta até lá. */
+.hero__imagem--recorte { aspect-ratio: auto 1215 / 1295; }
+/* Desempenho (CLS): larguras em "em" (iguais às antigas em "ch" com a Outfit), que não mudam quando a fonte troca */
+.hero h1 { max-width: 10.66em; }
+/* Desempenho (CLS): em telas largas o menu fica sempre em uma linha, sem quebrar enquanto a fonte carrega */
+@media (min-width: 1200px) {
+  .header nav { flex-wrap: nowrap; gap: 0.4rem clamp(1rem, 1.6vw, 1.5rem); }
+  .header nav a { white-space: nowrap; }
 }

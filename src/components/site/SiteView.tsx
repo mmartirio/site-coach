@@ -26,7 +26,7 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
             aria-label={info.logo ? info.nome : undefined}
             style={info.logo ? ({ "--logo-url": `url("${info.logo}")` } as React.CSSProperties) : undefined}
           >
-            {info.logo ? <img src={info.logo} alt="" className="logo__img" width={220} height={40} /> : info.nome}
+            {info.logo ? <img src={info.logo} alt="" className="logo__img" width={276} height={40} /> : info.nome}
           </a>
           <nav aria-label="Navegação principal">
             {menu.map((s) => (
@@ -81,7 +81,7 @@ export function SiteView({ site, rodapeExtra }: { site: Site; rodapeExtra?: Reac
             </div>
             {topo.imagem && recorte && (
               <div className="hero__foto">
-                <Imagem className="hero__imagem hero__imagem--recorte" alt={`Foto de ${info.nome}`} src={topo.imagem} sizes="(max-width: 760px) 90vw, 45vw" largura={800} altura={1000} preload />
+                <Imagem className="hero__imagem hero__imagem--recorte" alt={`Foto de ${info.nome}`} src={topo.imagem} sizes="(max-width: 760px) 90vw, 45vw" largura={1215} altura={1295} preload />
               </div>
             )}
             {topo.imagem && !recorte && <Imagem className="hero__imagem" alt="" src={topo.imagem} sizes="(max-width: 760px) 90vw, 45vw" largura={800} altura={1000} preload />}

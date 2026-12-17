@@ -18,6 +18,6 @@ export const FAMILIAS: Record<ChaveFonte, string> = {
   lato: `Lato, ${SANS}`,
   "open-sans": `"Open Sans", ${SANS}`,
   nunito: `Nunito, ${SANS}`,
-  outfit: `Outfit, ${SANS}`,
+  outfit: `Outfit, "Outfit Fallback", ${SANS}`,
   yellowtail: `Yellowtail, cursive`,
 };
